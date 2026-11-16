@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block title %}Course Registration{% endblock %}
+
+{% block content %}
+
+<h2>Course Registration</h2>
+
+<form method="POST" action="#">
+
+    <label for="course_id">Course ID:</label><br>
+    <input type="number" id="course_id" name="course_id" required>
+    <br><br>
+
+    <label for="course_name">Course Name:</label><br>
+    <input type="text" id="course_name" name="course_name"
+           maxlength="100" required>
+    <br><br>
+
+    <label for="course_code">Course Code:</label><br>
+    <input type="text" id="course_code" name="course_code"
+           maxlength="20" required>
+    <br><br>
+
+    <label for="description">Course Description:</label><br>
+    <textarea id="description" name="description"
+              rows="4" cols="40"
+              placeholder="Enter course description"></textarea>
+    <br><br>
+
+    <label for="credits">Credits:</label><br>
+    <input type="number" id="credits" name="credits" min="1" required>
+    <br><br>
+
+    <button type="submit">Register Course</button>
+    <button type="reset">Clear</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Exam Management System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f5ff;
+    color: #1e293b;
+}
+
+header {
+    background: #173b76;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #60d5ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 45px;
+    background: linear-gradient(135deg, #173b76, #2876c7);
+    color: white;
+}
+
+.hero .symbol {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+    color: #e0efff;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #ffffff;
+    color: #173b76;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+section {
+    padding: 45px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    color: #173b76;
+    margin-bottom: 10px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card .icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #173b76;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.workflow {
+    background: #e4edff;
+    text-align: center;
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.step {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 150px;
+    font-weight: bold;
+    color: #173b76;
+}
+
+.step span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #173b76;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎓 Exam<span>Pro</span></div>
+    <nav>
+        <a href="#features">Features</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="symbol">📝 💻</div>
+    <h1>Online Exam Management System</h1>
+    <p>
+        Everything you need to create, conduct, and evaluate
+        secure online examinations. Simplify exam management
+        for administrators, teachers, and students.
+    </p>
+    <a href="#features" class="button">Explore Features →</a>
+</div>
+
+
+<section class="workflow" id="workflow">
+    <div class="section-title">
+        <h2>How It Works</h2>
+        <p>Four simple steps to conduct an examination.</p>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <span>📝</span>
+            Create Exam
+        </div>
+        <div class="step">
+            <span>👥</span>
+            Assign Students
+        </div>
+        <div class="step">
+            <span>💻</span>
+            Conduct Exam
+        </div>
+        <div class="step">
+            <span>🏆</span>
+            Publish Results
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <p>🎓 ExamPro — Smart Exams, Simple Management</p>
+    <p style="margin-top: 8px;">
+        Secure • Efficient • Student-Friendly
+    </p>
+    
+</footer>
+
+</body>
+</html>

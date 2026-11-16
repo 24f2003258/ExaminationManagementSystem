@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+<h2>Examiner Registration</h2>
+
+<form method="POST" action="{{ url_for('examiner_registration') }}">
+
+    <label for="name">Full Name:</label><br>
+    <input type="text" id="name" name="name"
+           placeholder="Enter full name" required>
+    <br><br>
+
+    <label for="email">Email Address:</label><br>
+    <input type="email" id="email" name="email"
+           placeholder="Enter email address" required>
+    <br><br>
+
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password"
+           placeholder="Create password" required>
+    <br><br>
+
+    <label for="employee_id">Employee ID:</label><br>
+    <input type="text" id="employee_id" name="employee_id"
+           placeholder="Enter employee ID" required>
+    <br><br>
+
+    <label for="department">Department:</label><br>
+    <input type="text" id="department" name="department"
+           placeholder="Enter department" required>
+    <br><br>
+
+    <label for="phone">Phone Number:</label><br>
+    <input type="tel" id="phone" name="phone"
+           placeholder="Enter phone number">
+    <br><br>
+
+    <button type="submit">Register</button>
+    <button type="reset">Clear</button>
+
+</form>
+
+<p>
+    Already registered?
+    <a href="/login">Login here</a>
+</p>
+
+
+
+</body>
+</html>

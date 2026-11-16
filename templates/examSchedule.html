@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<h2>Add Trek</h2>
+
+<form action="#" method ="POST">
+
+
+# Exam ID
+# Course ID
+# Examination Name
+# Examination Type (Viva / Practical / Project Demo / Assessment)
+# Duration
+# Maximum Marks
+# Slot Creation Start Date
+# Slot Creation End Date
+# Slot Booking Start Date
+# Slot Booking End Date
+# Status (Draft / Slot Creation / Booking Open / Closed / Completed)
+
+
+
+
+<label>EXAM ID</label>
+<input type="integer" name ="exam_id">
+<br><br>
+
+<label>COURSE ID</label>
+<input type="text" name ="course_id">
+<br><br>
+<label>EXAMINATION NAME</label>
+<input type="text" name ="examination_name">
+<br><br>
+
+<label>EXAMINATION TYPE</label>
+<select name = "examination_type">
+    <option value="">--select--</option>
+
+    <option value="viva">Viva</option>
+    <option value = "practical">Practical</option>
+    <option value ="project_demo">Project Demo</option>
+    <option value ="assessment">Assessment</option>
+</select>
+<br><br>
+
+<label>DURATION</label>
+<input type="number" name ="duration">
+<br><br>
+<label>MAXIMUM MARKS</label>
+<input type="number" name = "maximum_marks">
+<br><br>
+
+<label for="slot_creation_start_date">Slot Creation Start Date: </label>
+<input type="date" name ="slot_creation_start_date" id ="slot_creation_start_date">
+<br><br>
+<label for="slot_creation_end_date">Slot Creation End Date: </label>
+<input type="date" name ="slot_creation_end_date" id ="slot_creation_end_date">
+<br><br>
+<label for="slot_booking_start_date">Slot Booking Start Date: </label>
+<input type="date" name ="slot_booking_start_date" id ="slot_booking_start_date">
+<br><br>
+<label for="slot_booking_end_date">Slot Booking End Date: </label>
+<input type="date" name ="slot_booking_end_date" id ="slot_booking_end_date">
+<br><br>            
+
+<label for="status"> Status </label>
+<select name = "status">
+    <option value="">--select--</option>
+    <option value = "draft">Draft</option>
+    <option value ="slot_creation">Slot Creation</option>
+    <option value ="booking_open">Booking Open</option>
+    <option value ="closed">Closed</option>
+    <option value ="completed">Completed</option>
+</select>
+
+
+
+<button type="submit" > ADD EXAM</button>
+
+</form>
+
+</body>
+</html>
