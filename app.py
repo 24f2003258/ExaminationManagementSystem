@@ -9,3 +9,5 @@ app.secret_key = "trek_secret_key"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///examinationManagement.db"
 
 db = SQLAlchemy(app)
+
+# creating models
