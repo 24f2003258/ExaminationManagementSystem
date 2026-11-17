@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubric Registration</title>
+    <link rel="stylesheet" href="/static/style1.css">
+</head>
+<body>
+    
+
+<div class="outer_box">
+
+        <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+        </div>
+
+<h2 style="text-align: center;">Rubric Registration</h2>
+
+
+<form method="POST" action="">
+
+    <label for="rubric_id">Rubric ID:</label><br>
+    <input type="text" id="rubric_id"
+              name="rubric_id" value="Auto-generated" readonly>
+    <br><br>
+
+    <label for="examination_id">Examination ID:</label><br>
+    <select id="examination_id" name="examination_id" required>
+        <option value="">Select Examination</option>
+        {% for exam in exams %}
+        <option value="{{ exam.exam_id }}"
+            {% if edit_rubric and edit_rubric.examination_id == exam.exam_id %}
+                selected
+            {% endif %}>
+            {{ exam.exam_id }} - {{ exam.name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label for="criterion_name">Criterion Name:</label><br>
+    <input type="text" id="criterion_name" name="criterion_name" maxlength="100">
+           
+    <br><br>
+
+    <label for="max_marks">Maximum Marks:</label><br>
+    <input type="number" id="max_marks" name="max_marks" required>
+    <br><br>
+
+    <label for="weightage">Weightage (%):</label><br>
+    <input type="number" id="weightage" name="weightage" required>
+           
+    <br><br>
+
+    <label for="description">Description:</label><br>
+            <textarea id="description" name="description" rows="4" cols="40" placeholder="Enter criterion description">
+            </textarea>
+    <br><br>
+
+   
+    <label for="status">Status:</label><br>
+    <select id="status" name="status">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Clear</button>
+
+</form>
+</div>
+
+        <div id ="footer">
+            <p style="margin-top: 8px;">© 2026 Online Examination Management System</p>
+            <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+        </div>
+</body>
+</html>
+
+
+
+Rubric ID
+Examination ID
+Criterion Name
+Maximum Marks
+Weightage
+Description

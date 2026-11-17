@@ -3,75 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Admin Dashboard | </title>
+
+    <link rel="stylesheet" href="/static/adminDashboard.css">
+    <style>
+      #footer{
+        background-color: black;
+        color :antiquewhite
+      }
+    </style>
 </head>
+
 <body>
-    
-<h1 class="page-title">Admin Dashboard</h1>
-<p class="subtitle">Manage examinations, examiners and student bookings.</p>
+   <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+    </div>
+    <div class="sidebar">
+    <ul>
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/add_trek">Add Trek</a></li>
+        <li><a href="/viewTreks"> Edit Treks</a></li>
+        <li><a href="/pendingStaffs">Approve Staff</a></li>
+        <li><a href="/manage_users">Manage Users</a></li>
+        <li><a href="/assign_staff">Assign Staff</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+    </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-md-3">
-        <div class="stat-card">
-            <p>Total Courses</p>
-            <h3>{{ stats.courses }}</h3>
+    <div class="main">
+        <div class="topbar">
+            <h1>Admin Dashboard</h1>
+            <h3>Welcome, Admin</h3>
         </div>
-    </div>
-    <div class="col-md-3">
-        <div class="stat-card">
-            <p>Examinations</p>
-            <h3>{{ stats.exams }}</h3>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="stat-card">
-            <p>Examiners</p>
-            <h3>{{ stats.examiners }}</h3>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="stat-card">
-            <p>Bookings</p>
-            <h3>{{ stats.bookings }}</h3>
-        </div>
-    </div>
+
+     
+
+        
+    <h3>User and Staff </h3>
+    <table border ="black">
+      <tr >
+        <th>Statistic </th>
+        <th>Count</th>
+        <th>Action</th>
+      </tr>
+
+      <tr>
+        <th>Total User</th>
+        <th>{{total_user}}</th>
+        <th><a href="/viewAllUsers"> view all </a></th>
+      </tr>
+
+      <tr>
+        <th>Total Staff</th>
+        <th>{{total_staff}}</th>
+        <th><a href="/viewAllStaffs"> view all </a></th>
+      </tr><tr>
+        <th>Pending staff</th>
+        <th>{{pending_staff}}</th>
+        <th><a href="/pendingStaffs"> view all </a></th>
+      </tr><tr>
+        <th>Blacklisted Staff</th>
+        <th>{{blacklisted_staff }}</th>
+        <th><a href="/blacklistedStaff/"> view all </a></th>
+      </tr>
+<tr>
+        <th>Blacklisted User</th>
+        <th>{{blacklisted_user}}</th>
+        <th><a href="/blacklistedUser/"> view all </a></th>
+      </tr>
+      </table>
+
+
+      <h3>Trek Information</h3>
+      <table border="black">
+      <tr>
+        <th>Total Treks</th>
+        <th>{{total_trek}}</th>
+        <th><a href="/viewTreks"> view all </a></th>
+      </tr><tr>
+        <th>Open Treks</th>
+        <th>{{open_trek}}</th>
+        <th><a href="/openTreks"> view all </a></th>
+      </tr><tr>
+        <th>Closed Treks</th>
+        <th>{{close_trek}}</th>
+        <th><a href="/closeTreks"> view all </a></th>
+      </tr>
+
+      <tr>
+        <th>Total Bookings</th>
+        <th>{{total_booking}}</th>
+        <th><a href=""> view all </a></th>
+      </tr>
+    </table>
+
+
+
+</div>
 </div>
 
-<div class="content-card">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4>Recent Examinations</h4>
-        <a href="{{ url_for('examinations') }}"
-           class="btn btn-primary btn-sm">Manage Exams</a>
+<data>
+    <div id ="footer">
+            <p>© 2026 Online Examination Management System</p>
+            <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
     </div>
-
-    <div class="table-responsive">
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Examination</th>
-                    <th>Course</th>
-                    <th>Type</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for exam in exams %}
-                <tr>
-                    <td>{{ exam.id }}</td>
-                    <td>{{ exam.name }}</td>
-                    <td>{{ exam.course_name }}</td>
-                    <td>{{ exam.exam_type }}</td>
-                    <td><span class="status">{{ exam.status }}</span></td>
-                </tr>
-                {% else %}
-                <tr><td colspan="5">No examinations available.</td></tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</div>
-
 
 </body>
 </html>

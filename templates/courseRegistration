@@ -1,11 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Document</title>
+       <link rel="stylesheet" href="/static/style1.css">
+</head>
 
-{% extends "base.html" %}
+<body>
 
-{% block title %}Course Registration{% endblock %}
+<div class="outer_box">
 
-{% block content %}
+        <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+        </div>
 
-<h2>Course Registration</h2>
+<h2 style="text-align: center;">Course Registration</h2>
 
 <form method="POST" action="#">
 
@@ -15,12 +25,7 @@
 
     <label for="course_name">Course Name:</label><br>
     <input type="text" id="course_name" name="course_name"
-           maxlength="100" required>
-    <br><br>
-
-    <label for="course_code">Course Code:</label><br>
-    <input type="text" id="course_code" name="course_code"
-           maxlength="20" required>
+           maxlength="50" required>
     <br><br>
 
     <label for="description">Course Description:</label><br>
@@ -30,7 +35,15 @@
     <br><br>
 
     <label for="credits">Credits:</label><br>
-    <input type="number" id="credits" name="credits" min="1" required>
+    <input type="number" id="credits" name="credits" >
+    <br><br>
+
+    <label for="status">Course Status:</label><br>
+    <select id="status" name="status" required>
+        <option value="">--Select Status--</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+    </select>
     <br><br>
 
     <button type="submit">Register Course</button>
@@ -38,4 +51,12 @@
 
 </form>
 
-{% endblock %}
+</div>
+
+        <div id ="footer">
+            <p style="margin-top: 8px;">© 2026 Online Examination Management System</p>
+            <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+        </div>
+
+</body>
+</html>

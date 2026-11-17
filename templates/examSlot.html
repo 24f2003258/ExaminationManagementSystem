@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/style1.css">
+</head>
+<body>
+ 
+<div class="outer_box">
+
+        <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+        </div>
+<h2 style="text-align: center; color :blueviolet">Create Examination Slot</h2>
+
+<form methods=["GET", "POST"] action="">
+
+    <label for="slot_id">Slot ID:</label><br>
+    <input type="text" id="slot_id"  value="Auto-generated" readonly>
+    <br><br>
+
+    <label for="examination_id">Examination ID:</label><br>
+    <select id="examination_id" name="examination_id" required>
+        <option value="">Select Examination</option>
+        {% for exam in exams %}
+        <option value="{{ exam.exam_id }}">
+            {{ exam.exam_id }} - {{ exam.name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label for="examiner_id">Examiner ID:</label><br>
+    <select id="examiner_id" name="examiner_id" required>
+        <option value="">Select Examiner</option>
+        {% for examiner in examiners %}
+        <option value="{{ examiner.examiner_id }}">
+            {{ examiner.examiner_id }} - {{ examiner.name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label for="date">Date:</label><br>
+    <input type="date" id="date" name="date" required>
+    <br><br>
+
+    <label for="start_time">Start Time:</label><br>
+    <input type="time" id="start_time" name="start_time" required>
+    <br><br>
+
+    <label for="end_time">End Time:</label><br>
+    <input type="time" id="end_time" name="end_time" required>
+    <br><br>
+
+    <label for="max_capacity">Maximum Student Capacity:</label><br>
+    <input type="number" id="max_capacity" name="max_capacity"
+           min="1" required>
+    <br><br>
+
+    <label for="available_seats">Available Seats:</label><br>
+    <input type="number" id="available_seats" name="available_seats"
+           min="0" required>
+    <br><br>
+
+    <label for="status">Status:</label><br>
+    <select id="status" name="status" required>
+        <option value="Available">Available</option>
+        <option value="Full">Full</option>
+        <option value="Cancelled">Cancelled</option>
+        <option value="Completed">Completed</option>
+    </select>
+    <br><br>
+
+    <label for="remarks">Remarks:</label><br>
+    <textarea id="remarks" name="remarks"
+              rows="3" cols="40"
+              placeholder="Enter additional remarks"></textarea>
+    <br><br>
+
+    <button type="submit">Create Slot</button>
+    <button type="reset">Clear</button>
+
+</form>
+</div>
+
+        <div id ="footer">
+            <p>© 2026 Online Examination Management System</p>
+            <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+        </div>
+<hr>
+
+
+
+</body>
+</html>

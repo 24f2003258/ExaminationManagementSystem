@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+
+{% block title %}Slot Booking{% endblock %}
+
+{% block content %}
+
+<h2>Student Slot Booking</h2>
+
+<form methods=["GET", "POST"] action="">
+
+    <label for="booking_id">Booking ID:</label><br>
+    <input type="text" id="booking_id"
+           value="Auto-generated" readonly>
+    <br><br>
+
+    <label for="student_id">Student ID:</label><br>
+    <input type="number" id="student_id" name="student_id"
+           value="{{ current_user.id }}" readonly required>
+    <br><br>
+
+    <label for="slot_id">Slot ID:</label><br>
+    <select id="slot_id" name="slot_id" required>
+        <option value="">Select Examination Slot</option>
+        {% for slot in slots %}
+        <option value="{{ slot.slot_id }}">
+            Slot {{ slot.slot_id }} -
+            {{ slot.date }} |
+            {{ slot.start_time }} - {{ slot.end_time }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label for="booking_date">Booking Date:</label><br>
+    <input type="date" id="booking_date" name="booking_date"
+           value="{{ today }}" readonly required>
+    <br><br>
+
+    <label for="status">Booking Status:</label><br>
+    <select id="status" name="status" required>
+        <option value="Booked" selected>Booked</option>
+        <option value="Cancelled">Cancelled</option>
+        <option value="Completed">Completed</option>
+    </select>
+    <br><br>
+
+    <label for="remarks">Remarks:</label><br>
+    <textarea id="remarks" name="remarks"
+              rows="3" cols="40"
+              placeholder="Enter remarks (optional)"></textarea>
+    <br><br>
+
+    <button type="submit">Book Slot</button>
+    <button type="reset">Clear</button>
+
+</form>
+
+<hr>
+
+<h3>All Bookings</h3>
+
+<table border="1" cellpadding="8" cellspacing="0">
+
+    <thead>
+        <tr>
+            <th>Booking ID</th>
+            <th>Student ID</th>
+            <th>Slot ID</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.booking_id }}</td>
+            <td>{{ booking.student_id }}</td>
+            <td>{{ booking.slot_id }}</td>
+            <td>{{ booking.booking_date }}</td>
+            <td>{{ booking.status }}</td>
+            <td>{{ booking.remarks }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No bookings available.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}

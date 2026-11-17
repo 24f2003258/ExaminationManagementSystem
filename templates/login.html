@@ -1,41 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style1.css">
+    <style>
+        body{
+            background-image: url('/static/images1.jpeg');
+            opacity:0.9;
+        }
+        #footer{
+        background-color: black;
+        color :antiquewhite
+        }
+    </style>
 </head>
+
 <body>
     
-<div class="box">
-    <h2 class="center">Welcome Back</h2>
-    <p class="text-center text-secondary mb-4">
-        Sign in to your examination portal
-    </p>
-
-    <form method="POST">
-        <div class="mb-3">
-            <label class="form-label">Email Address</label>
-            <input type="email" name="email" class="form-control" required>
+    <div class="outer_box">
+        
+        <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
         </div>
+        <a href="/">Go To Home</a>
+        <br><br>
+        <a href ="/register/" >Register As New User</a>
+    
+        <h2>Login</h2>
 
-        <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" name="password"
-                   class="form-control" required>
-        </div>
+    <form action ="" method = "POST">
+        <label for = "mail">Email:</label>
+        <input type="email" name="email" id ="mail">
+        <br><br>
 
-        <button type="submit" class="btn btn-primary w-100">
-            Login
-        </button>
+        <label for ="pass">Password:</label>
+        <input type="password" name="password" id ="pass">
+    <br><br>
+
+        <button type="submit">Login</button>
+        <button type="reset">Clear</button>
+
     </form>
-
-    <p class="text-center mt-4">
-        New examiner or student?
-        <a href="/register/">Register here</a>
-    </p>
-</div>
-
+    </div>
+        
+        <div id ="footer">
+            <p ">© 2026 Online Examination Management System</p>
+            <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+        </div>
+    
 </body>
 </html>
-

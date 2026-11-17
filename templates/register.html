@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Register</title>
+    <style>
+      body {
+        background-image: url("/static/images2.jpeg");
+        opacity: 0.9;
+      }
+      #footer{
+        background-color: black;
+        color :antiquewhite
+      }
+      button{
+        color :goldenrod;
+        background-color:rgb(60, 5, 86);
+      }
+    </style>
+    <link rel="stylesheet" href="/static/style1.css" />
+  </head>
+
+  <body>
+    <div class="outer_box">
+
+        <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+        </div>
+        <a href="/">Go To Home</a>
+        <br><br>
+        <a href ="/login/" >Login</a>
+
+      <h2>User Registration</h2>
+
+      <form action="#" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" />
+        <br /><br />
+
+        <label for ="department">Department:</label>
+        <select name="department" id="department">
+          <option value="">--Select Department--</option>
+          <option value="CSE">CSE</option>
+          <option value="ECE">ECE</option>
+          <option value="MECH">MECH</option>
+          <option value="CIVIL">CIVIL</option>
+        </select>
+        <br /><br />
+
+        <label>Email:</label>
+        <input type="email" name="email" />
+        <br /><br />
+
+        <label>Password:</label>
+        <input type="password" name="password" />
+        <br /><br />
+
+        <label for="phone">Phone :</label>
+        <input type="tele" name="phone" id="phone" />
+        <br /><br />
+
+        <label for="role">Role </label>
+        <select id="role" name="role">
+          <option value="">--Select Role--</option>
+          <option value="examiner">Examiner</option>
+          <option value="student">Student</option>
+        </select>
+        <button type="submit">Register</button>
+        <button type="reset">Clear</button>
+      </form>
+    </div>
+       <div id ="footer">
+            <p>© 2026 Online Examination Management System</p>
+            <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+       </div>
+  </body>
+</html>

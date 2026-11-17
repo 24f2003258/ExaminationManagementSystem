@@ -3,87 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Add Examination</title>
+    <link rel="stylesheet" href="/static/style1.css">
 </head>
 <body>
+
+<div class="outer_box">
+
+        <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+        </div>
+
     
-<h2>Add Trek</h2>
+<h2 style ="color : rgb(138, 9, 138)">Add Examination</h2>
 
 <form action="#" method ="POST">
 
+    <label>EXAM ID</label>
+        <input type="integer" name ="exam_id"  value="Auto-generated" readonly>
+    <br><br>
 
-# Exam ID
-# Course ID
-# Examination Name
-# Examination Type (Viva / Practical / Project Demo / Assessment)
-# Duration
-# Maximum Marks
-# Slot Creation Start Date
-# Slot Creation End Date
-# Slot Booking Start Date
-# Slot Booking End Date
-# Status (Draft / Slot Creation / Booking Open / Closed / Completed)
+    <label>COURSE ID</label>
+        <select name = "course_id">
+        <option value="">--select--</option>
+        {% for course in courses %}
+        <option value="{{ course.course_id }}">{{ course.course_id }} - {{ course.course_name }}</option>
+        {% endfor %}
+        </select>
+    <br><br>
 
+    <label>EXAMINATION NAME</label>
+        <input type="text" name ="examination_name">
+    <br><br>
 
+    <label>EXAMINATION TYPE</label>
+        <select name = "examination_type">
+        <option value="">--select--</option>
+        <option value="viva">Viva</option>
+        <option value = "practical">Practical</option>
+        <option value ="project_demo">Project Demo</option>
+        <option value ="assessment">Assessment</option>
+        </select>
+    <br><br>
 
+    <label>DURATION</label>
+        <input type="number" name ="duration">
+    <br><br>
+    <label>MAXIMUM MARKS</label>
+        <input type="number" name = "maximum_marks">
+    <br><br>
 
-<label>EXAM ID</label>
-<input type="integer" name ="exam_id">
-<br><br>
+    <label for="slot_creation_start_date">Slot Creation Start Date: </label>
+        <input type="date" name ="slot_creation_start_date" id ="slot_creation_start_date">
+    <br><br>
+    <label for="slot_creation_end_date">Slot Creation End Date: </label>
+        <input type="date" name ="slot_creation_end_date" id ="slot_creation_end_date">
+    <br><br>
+    <label for="slot_booking_start_date">Slot Booking Start Date: </label>
+        <input type="date" name ="slot_booking_start_date" id ="slot_booking_start_date">
+    <br><br>
+    <label for="slot_booking_end_date">Slot Booking End Date: </label>
+        <input type="date" name ="slot_booking_end_date" id ="slot_booking_end_date">
+    <br><br>            
 
-<label>COURSE ID</label>
-<input type="text" name ="course_id">
-<br><br>
-<label>EXAMINATION NAME</label>
-<input type="text" name ="examination_name">
-<br><br>
+    <label for="status"> Status </label>
+        <select name = "status">
+        <option value="">--select--</option>
+        <option value = "draft">Draft</option>
+        <option value ="slot_creation">Slot Creation</option>
+        <option value ="booking_open">Booking Open</option>
+        <option value ="closed">Closed</option>
+        <option value ="completed">Completed</option>
+        </select>
+    
 
-<label>EXAMINATION TYPE</label>
-<select name = "examination_type">
-    <option value="">--select--</option>
+    <br><br>
+    <button type="submit" >ADD EXAM</button>
+    <br><br>
+    <button type="reset">Clear</button>
 
-    <option value="viva">Viva</option>
-    <option value = "practical">Practical</option>
-    <option value ="project_demo">Project Demo</option>
-    <option value ="assessment">Assessment</option>
-</select>
-<br><br>
-
-<label>DURATION</label>
-<input type="number" name ="duration">
-<br><br>
-<label>MAXIMUM MARKS</label>
-<input type="number" name = "maximum_marks">
-<br><br>
-
-<label for="slot_creation_start_date">Slot Creation Start Date: </label>
-<input type="date" name ="slot_creation_start_date" id ="slot_creation_start_date">
-<br><br>
-<label for="slot_creation_end_date">Slot Creation End Date: </label>
-<input type="date" name ="slot_creation_end_date" id ="slot_creation_end_date">
-<br><br>
-<label for="slot_booking_start_date">Slot Booking Start Date: </label>
-<input type="date" name ="slot_booking_start_date" id ="slot_booking_start_date">
-<br><br>
-<label for="slot_booking_end_date">Slot Booking End Date: </label>
-<input type="date" name ="slot_booking_end_date" id ="slot_booking_end_date">
-<br><br>            
-
-<label for="status"> Status </label>
-<select name = "status">
-    <option value="">--select--</option>
-    <option value = "draft">Draft</option>
-    <option value ="slot_creation">Slot Creation</option>
-    <option value ="booking_open">Booking Open</option>
-    <option value ="closed">Closed</option>
-    <option value ="completed">Completed</option>
-</select>
-
-
-
-<button type="submit" > ADD EXAM</button>
 
 </form>
 
+
+
+</div>
+
+        <div id ="footer">
+            <p style="margin-top: 8px;">© 2026 Online Examination Management System</p>
+            <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+        </div>
 </body>
 </html>

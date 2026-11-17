@@ -1,0 +1,42 @@
+#register_login{
+    margin: 10px;
+    text-align: right;
+}
+.outer_box{
+    color: goldenrod;
+    background-color: black;
+    margin: 10px;
+    padding: 10px;
+    text-align: center;
+}
+
+#header{
+    color :rgba(204, 13, 13, 0.933)
+}
+
+.content{
+    color: goldenrod;
+    background-color: black;
+    margin: 10px;
+    padding: 10px;
+    text-align: center;
+}
+
+#footer{
+        background-color: black;
+        color :antiquewhite
+}
+
+a{
+    text-decoration: none;
+    color :rgb(226, 95, 43)
+}
+
+.card {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(25, 60, 110, 0.08);
+    border: 1px solid #e0eaff;
+}
