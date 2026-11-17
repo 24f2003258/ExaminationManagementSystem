@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/style1.css">
+</head>
+<body>
+    
+    <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+    </div>
+    <div class ="outer_box">
+    <h1>View Exams</h1>
+    <table border="3">
+        <thead>
+            <tr>
+                <th>Exam ID</th>
+                <th>Course ID</th>
+                <th>Examination Name</th>
+                <th>Examination Type</th>
+                <th>Duration</th>
+                <th>Maximum Marks</th>
+                <th>Slot Creation Start Date</th>
+                <th>Slot Creation End Date</th>
+                <th>Slot Booking Start Date</th>
+                <th>Slot Booking End Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for exam in exams %}
+            <tr>
+                <td>{{ exam.exam_id }}</td>
+                <td>{{ exam.course_id }}</td>
+                <td>{{ exam.examination_name }}</td>
+                <td>{{ exam.examination_type }}</td>
+                <td>{{ exam.duration }}</td>
+                <td>{{ exam.maximum_marks }}</td>
+                <td>{{ exam.slot_creation_start_date }}</td>
+                <td>{{ exam.slot_creation_end_date }}</td>
+                <td>{{ exam.slot_booking_start_date }}</td>
+                <td>{{ exam.slot_booking_end_date }}</td>
+                <td>{{ exam.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+
+
+
+    <div id="footer">
+        <p>© 2026 Online Examination Management System</p>
+        <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+    </div>
+</body>
+</html>

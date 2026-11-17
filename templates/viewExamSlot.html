@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIEW EXAM SLOTS</title>
+    <link rel="stylesheet" href="/static/style1.css">
+</head>
+<body>
+
+    <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+    </div>
+
+
+    <div class ="outer_box">
+    <h1 style="text-align: center;color :blueviolet">VIEW EXAM SLOTS</h1>
+    <p>This is a simple view for exam slots.</p>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Slot ID</th>
+                <th>Examination ID</th>
+                <th>Examiner ID</th>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Max Student Capacity</th>
+                <th>Booked Students</th>
+                <th>Status</th>
+                <th>Remarks</th>
+                <th>Location</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for slot in slots %}
+            <tr>
+                <td>{{ slot.slot_id }}</td>
+                <td>{{ slot.examination_id }}</td>
+                <td>{{ slot.examiner_id }}</td>
+                <td>{{ slot.date }}</td>
+                <td>{{ slot.start_time }}</td>
+                <td>{{ slot.end_time }}</td>
+                <td>{{ slot.max_capacity }}</td>
+                <td>{{ slot.booked_students }}</td>
+                <td>{{ slot.status }}</td>
+                <td>{{ slot.remarks }}</td>
+                <td>{{ slot.location }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+    </div>
+    <div id="footer">
+        <p>© 2026 Online Examination Management System</p>
+        <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+    </div>
+</body>
+</html>

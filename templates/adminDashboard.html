@@ -1,112 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | </title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="/static/adminDashboard.css">
-    <style>
-      #footer{
-        background-color: black;
-        color :antiquewhite
-      }
-    </style>
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href ='/static/Dashboard.css'>
+
 </head>
 
 <body>
-   <div class = "logo" style ="text-align: left;">
+    
+    <div class = "logo" style ="text-align: left;">
             <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
     </div>
-    <div class="sidebar">
-    <ul>
-        <li><a href="/">Dashboard</a></li>
-        <li><a href="/add_trek">Add Trek</a></li>
-        <li><a href="/viewTreks"> Edit Treks</a></li>
-        <li><a href="/pendingStaffs">Approve Staff</a></li>
-        <li><a href="/manage_users">Manage Users</a></li>
-        <li><a href="/assign_staff">Assign Staff</a></li>
-        <li><a href="/logout">Logout</a></li>
-    </ul>
+    <div class="topbar">
+            <h2>Welcome, Admin</h2>
     </div>
 
-    <div class="main">
-        <div class="topbar">
-            <h1>Admin Dashboard</h1>
-            <h3>Welcome, Admin</h3>
-        </div>
+    <div class ="logout">
+        <a href ="/logout">Logout</a>
+    </div>
+   
+    <br>
+    <div class ="content">   
+    <br><br>
+    <a href= "/courseRegistration"> Schedule Courses</a>
+    <br><br>
+    <a href ="/addExam">Schedule Exam</a>
+    <br><br>
+    <a href= "/examSlot">Create Exam Slot</a>       
+    <br><br>
+    <a href= "/viewExams">View Exams</a>
+    <br><br>
+    <a href= "/viewCourses">View Courses</a>
+    <a href= "/viewExaminationRubricCriteria">View Rubric Criteria</a>
 
-     
+    <br><br>
+    <a href= "/viewExamSlot">View Exam Slots</a>
 
-        
-    <h3>User and Staff </h3>
-    <table border ="black">
-      <tr >
-        <th>Statistic </th>
-        <th>Count</th>
-        <th>Action</th>
-      </tr>
+    <br><br>
+    <a href ="/editCourses">Edit Courses</a>
+    </div>
 
-      <tr>
-        <th>Total User</th>
-        <th>{{total_user}}</th>
-        <th><a href="/viewAllUsers"> view all </a></th>
-      </tr>
-
-      <tr>
-        <th>Total Staff</th>
-        <th>{{total_staff}}</th>
-        <th><a href="/viewAllStaffs"> view all </a></th>
-      </tr><tr>
-        <th>Pending staff</th>
-        <th>{{pending_staff}}</th>
-        <th><a href="/pendingStaffs"> view all </a></th>
-      </tr><tr>
-        <th>Blacklisted Staff</th>
-        <th>{{blacklisted_staff }}</th>
-        <th><a href="/blacklistedStaff/"> view all </a></th>
-      </tr>
-<tr>
-        <th>Blacklisted User</th>
-        <th>{{blacklisted_user}}</th>
-        <th><a href="/blacklistedUser/"> view all </a></th>
-      </tr>
-      </table>
-
-
-      <h3>Trek Information</h3>
-      <table border="black">
-      <tr>
-        <th>Total Treks</th>
-        <th>{{total_trek}}</th>
-        <th><a href="/viewTreks"> view all </a></th>
-      </tr><tr>
-        <th>Open Treks</th>
-        <th>{{open_trek}}</th>
-        <th><a href="/openTreks"> view all </a></th>
-      </tr><tr>
-        <th>Closed Treks</th>
-        <th>{{close_trek}}</th>
-        <th><a href="/closeTreks"> view all </a></th>
-      </tr>
-
-      <tr>
-        <th>Total Bookings</th>
-        <th>{{total_booking}}</th>
-        <th><a href=""> view all </a></th>
-      </tr>
-    </table>
-
-
-
-</div>
-</div>
-
-<data>
-    <div id ="footer">
+    <a href= "/viewExaminersByAdmin">View Examiners</a>     
+<br><br>
+    <a href= "/viewStudentsByAdmin">View Students</a>
+    
+    
+     <div id ="footer">
             <p>© 2026 Online Examination Management System</p>
             <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
     </div>
-
+    
 </body>
 </html>

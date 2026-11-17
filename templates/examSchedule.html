@@ -17,14 +17,12 @@
     
 <h2 style ="color : rgb(138, 9, 138)">Add Examination</h2>
 
-<form action="#" method ="POST">
+<form action="" method="POST">
 
-    <label>EXAM ID</label>
-        <input type="integer" name ="exam_id"  value="Auto-generated" readonly>
     <br><br>
 
     <label>COURSE ID</label>
-        <select name = "course_id">
+        <select name = "course_id" id = "course_id">
         <option value="">--select--</option>
         {% for course in courses %}
         <option value="{{ course.course_id }}">{{ course.course_id }} - {{ course.course_name }}</option>
@@ -33,11 +31,11 @@
     <br><br>
 
     <label>EXAMINATION NAME</label>
-        <input type="text" name ="examination_name">
+        <input type="text" name ="examination_name" placeholder="Enter examination name" id ="examination_name">
     <br><br>
 
     <label>EXAMINATION TYPE</label>
-        <select name = "examination_type">
+        <select name = "examination_type" id = "examination_type">
         <option value="">--select--</option>
         <option value="viva">Viva</option>
         <option value = "practical">Practical</option>
@@ -47,10 +45,10 @@
     <br><br>
 
     <label>DURATION</label>
-        <input type="number" name ="duration">
+        <input type="number" name ="duration" id ="duration" placeholder="Enter duration in minutes">
     <br><br>
     <label>MAXIMUM MARKS</label>
-        <input type="number" name = "maximum_marks">
+        <input type="number" name = "maximum_marks" id ="maximum_marks">
     <br><br>
 
     <label for="slot_creation_start_date">Slot Creation Start Date: </label>
@@ -67,7 +65,7 @@
     <br><br>            
 
     <label for="status"> Status </label>
-        <select name = "status">
+        <select name = "status" id = "status">
         <option value="">--select--</option>
         <option value = "draft">Draft</option>
         <option value ="slot_creation">Slot Creation</option>
@@ -78,7 +76,10 @@
     
 
     <br><br>
-    <button type="submit" >ADD EXAM</button>
+    
+    <button type="submit">Add Examination</button>
+
+ 
     <br><br>
     <button type="reset">Clear</button>
 

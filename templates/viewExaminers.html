@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Examiners</title>
+    <link rel="stylesheet" href="/static/style1.css">
+</head>
+<body>
+
+<dic class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+</div>
+    
+<div class ="content" width = "100%">
+<h2>Table of Examiners</h2>
+<table border="3">
+    <thead>
+        <tr>
+            <th>id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Is Blacklisted</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for examiner in examiners %}
+        <tr>
+            <td>{{ examiner.id }}</td>
+            <td>{{ examiner.name }}</td>
+            <td>{{ examiner.email }}</td>
+            <td>{{ examiner.phone }}</td>
+            <td>{{ examiner.department }}</td>
+            <td>{{ examiner.status }}</td>
+            <td>{{ examiner.is_blacklisted }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<div id="footer">
+        <p>© 2026 Online Examination Management System</p>
+        <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+    </div>
+</body>
+</html>

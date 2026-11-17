@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Courses</title>
+</head>
+<body>
+<h2>Edit Courses</h2>
+<form method="POST" action="">
+    <label for="course_id">Course ID:</label><br>
+    <input type="text" id="course_id" name="course_id" value="{{ course.course_id }}" readonly>
+    <br><br>
+    <label for="course_name">Course Name:</label><br>
+    <input type="text" id="course_name" name="course_name" value="{{ course.course_name }}" maxlength="50" required>
+    <br><br>
+    <label for="description">Course Description:</label><br>
+    <textarea id="description" name="description" rows="4" cols="40" placeholder="Enter course description">{{ course.course_description }}</textarea>
+    <br><br>
+    <label for="credits">Credits:</label><br>
+    <input type="number" id="credits" name="credits" value="{{ course.credits }}">
+    <br><br>
+    <label for="status">Course Status:</label><br>
+    <select id="status" name="status" required>
+        <option value="">--Select Status--</option>
+        <option value="active" {% if course.status == 'active' %}selected{% endif %}>Active</option>
+        <option value="inactive" {% if course.status == 'inactive' %}selected{% endif %}>Inactive</option>
+    </select>
+    <br><br>
+    <button type="submit">Update Course</button>
+    <button type="reset">Clear</button>
+</form>
+</body>
+</html>
