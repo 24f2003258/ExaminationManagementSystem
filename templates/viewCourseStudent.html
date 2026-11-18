@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Courses</title>
+    <link rel="stylesheet" href="/static/style1.css">
+</head>
+<body>
+    <div class ="outer_box">
+    <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+    </div>
+    <h2 style="text-align: center;">View Courses</h2>
+    <table border="3">
+        <thead>
+            <tr>
+                <th>Course ID</th>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Description</th>
+                <th>Credits</th>
+                <th>Status</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.course_id }}</td>
+                <td>{{ course.course_code }}</td>
+                <td>{{ course.course_name }}</td>
+                <td>{{ course.course_description }}</td>
+                <td>{{ course.credits }}</td>
+                <td>{{ course.status }}</td>
+                
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <div id="footer">
+        <p>© 2026 Online Examination Management System</p>
+        <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+    </div>
+</body>
+</html>

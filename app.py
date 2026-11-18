@@ -302,7 +302,7 @@ def examSlot():
         examiners = User.query.filter_by(role="examiner").all()
         return render_template("examSlot.html", exams=exams, examiners=examiners)
     if request.method == "POST":
-        examination_id = request.form.get("examination_id")
+        exam_id = request.form.get("exam_id")
         examiner_id = request.form.get("examiner_id")
         date = datetime.strptime(request.form.get("date"), "%Y-%m-%d").date()
         start_time = datetime.strptime(request.form.get("start_time"), "%H:%M").time()
@@ -313,7 +313,7 @@ def examSlot():
         available_seats = request.form.get("available_seats")
 
         new_exam_slot = examinationSlot(
-            examination_id=examination_id,
+            exam_id=exam_id,
             examiner_id=examiner_id,
             date=date,
             start_time=start_time,
@@ -355,6 +355,11 @@ def view_courses():
     courses = course.query.all()
     return render_template("viewCourses.html", courses=courses)
 
+@app.route("/viewCoursesStudents")
+def view_courses_students():
+    courses = course.query.all()
+    return render_template("viewCourseStudent.html", courses=courses)
+
 @app.route("/viewExams")
 def viewExams():
     exams = examSchedule.query.all()
@@ -390,26 +395,114 @@ def viewStudentsByAdmin():
 #     return render_template("examinerProfile.html", examiner=examiner)
 
 
+@app.route("/editCourses/<int:id>", methods=["GET", "POST"])
+def edit_courses(id):
 
-@app.route("/editCourses/<int:course_id>", methods=["GET", "POST"])
-def edit_courses(course_id):
+    courseEdit = course.query.filter_by(course_id = id).first()
 
-    courseEdit = course.query.get("course_id")
     if request.method == "POST":
-        courseEdit.course_code = request.form.get("course_code")
-        courseEdit.course_name = request.form.get("course_name")
-        courseEdit.course_description = request.form.get("description")
-        courseEdit.credits = request.form.get("credits")
-        courseEdit.status = request.form.get("status")
-        db.session.add(courseEdit)
+        courseEdit.course_code = request.form["course_code"]
+        courseEdit.course_name = request.form["course_name"]
+        courseEdit.course_description = request.form["description"]
+        courseEdit.credits = request.form["credits"]
+        courseEdit.status = request.form["status"]
         db.session.commit()
         return redirect("/viewCourses")
-    return render_template("editCourses.html",course = course)
+    return render_template("editCourses.html",course = courseEdit)
 
 
+@app.route("/deleteCourses/<int:id>")
+def delete_courses(id):
+    course_to_delete = course.query.filter_by(course_id=id).first()
+    
+    if course_to_delete:
+        db.session.delete(course_to_delete)
+        db.session.commit()
+        
+    return redirect("/viewCourses")
+
+@app.route("/editExamSlot/<int:id>", methods=["GET", "POST"])
+def edit_exam_slot(id):
+    slotEdit = examinationSlot.query.filter_by(slot_id=id).first()
+
+    if request.method == "GET":
+        exams = examSchedule.query.all()
+        examiners = User.query.filter_by(role="examiner").all()
+        return render_template("editExamSlot.html", slot=slotEdit, exams=exams, examiners=examiners)
+
+    if request.method == "POST":
+        slotEdit.examination_id = request.form.get("examination_id")
+        slotEdit.examiner_id = request.form.get("examiner_id")
+        slotEdit.date = datetime.strptime(request.form.get("date"), "%Y-%m-%d").date()
+        
+        # Fixed: Using fromisoformat to safely handle times with or without seconds
+        slotEdit.start_time = datetime.time.fromisoformat(request.form.get("start_time"))
+        slotEdit.end_time = datetime.time.fromisoformat(request.form.get("end_time"))
+        
+        slotEdit.maximum_students_capacity = request.form.get("maximum_students_capacity")
+        slotEdit.available_seats = request.form.get("available_seats")
+        slotEdit.status = request.form.get("status")
+        slotEdit.remarks = request.form.get("remarks")
+        slotEdit.location = request.form.get("location")
+
+        db.session.commit()
+        return redirect("/viewExamSlot")
 
 
+@app.route("/deleteExamSlot/<int:id>")
+def delete_exam_slot(id):
+    slot_to_delete = examinationSlot.query.filter_by(slot_id=id).first()
+    
+    if slot_to_delete:
+        db.session.delete(slot_to_delete)
+        db.session.commit()
+        
+    return redirect("/viewExamSlot")
 
+
+@app.route("/editExam/<int:id>", methods=["GET", "POST"])
+def edit_exam(id):
+    examEdit = examSchedule.query.filter_by(exam_id=id).first()
+    
+    if examEdit is None:
+        return "Exam not found", 404
+
+    if request.method == "GET":
+        courses = course.query.all()
+        return render_template("editExam.html", exam=examEdit, courses=courses)
+
+    if request.method == "POST":
+        examEdit.course_id = request.form.get("course_id")
+        examEdit.examination_name = request.form.get("examination_name")
+        examEdit.examination_type = request.form.get("examination_type")
+        examEdit.duration = request.form.get("duration")
+        examEdit.maximum_marks = request.form.get("maximum_marks")
+        
+        examEdit.slot_creation_start_date = datetime.strptime(
+            request.form.get("slot_creation_start_date"), "%Y-%m-%d"
+        ).date()
+        examEdit.slot_creation_end_date = datetime.strptime(
+            request.form.get("slot_creation_end_date"), "%Y-%m-%d"
+        ).date()
+        examEdit.slot_booking_start_date = datetime.strptime(
+            request.form.get("slot_booking_start_date"), "%Y-%m-%d"
+        ).date()
+        examEdit.slot_booking_end_date = datetime.strptime(
+            request.form.get("slot_booking_end_date"), "%Y-%m-%d"
+        ).date()
+        
+        examEdit.status = request.form.get("status")
+
+        db.session.commit()
+        return redirect("/viewExams")
+
+@app.route("/deleteExam/<int:id>")
+def delete_exam(id):
+    exam_to_delete = examSchedule.query.filter_by(exam_id=id).first()
+    if exam_to_delete:
+        db.session.delete(exam_to_delete)
+        db.session.commit()
+    return redirect("/viewExams")
 
 @app.errorhandler(403)
 def forbidden(error):

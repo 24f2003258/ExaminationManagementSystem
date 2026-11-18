@@ -27,7 +27,8 @@
                 <th>Slot Booking Start Date</th>
                 <th>Slot Booking End Date</th>
                 <th>Status</th>
-                <th></th>
+                <th>EDIT</th>
+                <th>DELETE</th>
             </tr>
         </thead>
         <tbody>
@@ -44,6 +45,8 @@
                 <td>{{ exam.slot_booking_start_date }}</td>
                 <td>{{ exam.slot_booking_end_date }}</td>
                 <td>{{ exam.status }}</td>
+                <td><a href="/editExam/{{ exam.exam_id }}">Edit</a></td>
+                <td><a href="/deleteExam/{{ exam.exam_id }}" onclick="return confirm('Are you sure you want to delete this exam?');">Delete</a></td>
             </tr>
             {% endfor %}
         </tbody>

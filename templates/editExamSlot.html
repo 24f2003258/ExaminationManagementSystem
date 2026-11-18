@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Exam Slot</title>
+    <link rel="stylesheet" href="/static/style1.css">
+</head>
+<body>
+<div class="outer_box">
+    <h2 style="text-align: center; color: blueviolet;">Edit Exam Slot</h2>
+    <form method="POST" action="/editExamSlot/{{ slot.slot_id }}">
+        
+        <label for="exam_id">Examination ID :</label><br>
+        <select id="exam_id" name="exam_id" required>
+            {% for exam in exams %}
+            <option value="{{ exam.exam_id }}" {% if slot.exam_id == exam.exam_id %}selected{% endif %}>
+                {{ exam.examination_name }} (ID: {{ exam.exam_id }})
+            </option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="examiner_id">Examiner:</label><br>
+        <select id="examiner_id" name="examiner_id" required>
+            {% for examiner in examiners %}
+            <option value="{{ examiner.id }}" {% if slot.examiner_id == examiner.id %}selected{% endif %}>
+                {{ examiner.name }} (ID: {{ examiner.id }})
+            </option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="date">Date:</label><br>
+        <input type="date" id="date" name="date" value="{{ slot.date }}" required>
+        <br><br>
+
+        <label for="start_time">Start Time:</label><br>
+        <input type="time" id="start_time" name="start_time" value="{{ slot.start_time }}" required>
+        <br><br>
+
+        <label for="end_time">End Time:</label><br>
+        <input type="time" id="end_time" name="end_time" value="{{ slot.end_time }}" required>
+        <br><br>
+
+        <label for="maximum_students_capacity">Max Student Capacity:</label><br>
+        <input type="number" id="maximum_students_capacity" name="maximum_students_capacity" value="{{ slot.maximum_students_capacity }}" required>
+        <br><br>
+
+        <label for="available_seats">Available Seats:</label><br>
+        <input type="number" id="available_seats" name="available_seats" value="{{ slot.available_seats }}" required>
+        <br><br>
+
+        <label for="location">Location:</label><br>
+        <input type="text" id="location" name="location" value="{{ slot.location }}">
+        <br><br>
+
+        <label for="remarks">Remarks:</label><br>
+        <textarea id="remarks" name="remarks" rows="3" cols="30">{{ slot.remarks }}</textarea>
+        <br><br>
+
+        <button type="submit">Update Exam Slot</button>
+        <button type="reset">Reset</button>
+    </form>
+</div>
+</body>
+</html>
+

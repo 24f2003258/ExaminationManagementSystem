@@ -1,3 +1,9 @@
+RAJAN DEV SINGH, [18 Nov 2026 at 8:33:32 PM]:
+<label for="course_code">Course Code:</label><br>
+    <input type="text" id="course_code" name="course_code" value="{{ course.course_code }}" maxlength="20" required>
+    <br><br>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +14,11 @@
 <body>
 <h2>Edit Courses</h2>
 <form method="POST" action="/editCourses/{{ course.course_id }}">
- 
+    
+    <label for="course_code">Course Code:</label><br>
+    <input type="text" id="course_code" name="course_code" value="{{ course.course_code }}" maxlength="20" required>
+    <br><br>
+    
     <label for="course_name">Course Name:</label><br>
     <input type="text" id="course_name" name="course_name" value="{{ course.course_name }}" maxlength="50" required>
     <br><br>

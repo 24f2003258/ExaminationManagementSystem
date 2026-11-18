@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Exam Schedule</title>
+    <link rel="stylesheet" href="/static/style1.css">
+</head>
+<body>
+<div class="outer_box">
+    <h2 style="text-align: center; color: blueviolet;">Edit Exam Schedule</h2>
+    <form method="POST" action="/editExam/{{ exam.exam_id }}">
+        
+        <label for="course_id">Course:</label><br>
+        <select id="course_id" name="course_id" required>
+            {% for c in courses %}
+            <option value="{{ c.course_id }}" {% if exam.course_id == c.course_id %}selected{% endif %}>
+                {{ c.course_name }} ({{ c.course_code }})
+            </option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="examination_name">Examination Name:</label><br>
+        <input type="text" id="examination_name" name="examination_name" value="{{ exam.examination_name }}" required>
+        <br><br>
+
+        <label for="examination_type">Examination Type:</label><br>
+        <input type="text" id="examination_type" name="examination_type" value="{{ exam.examination_type }}" required>
+        <br><br>
+
+        <label for="duration">Duration (minutes):</label><br>
+        <input type="number" id="duration" name="duration" value="{{ exam.duration }}" required>
+        <br><br>
+
+        <label for="maximum_marks">Maximum Marks:</label><br>
+        <input type="number" id="maximum_marks" name="maximum_marks" value="{{ exam.maximum_marks }}" required>
+        <br><br>
+
+        <label for="slot_creation_start_date">Slot Creation Start Date:</label><br>
+        <input type="date" id="slot_creation_start_date" name="slot_creation_start_date" value="{{ exam.slot_creation_start_date }}" required>
+        <br><br>
+
+        <label for="slot_creation_end_date">Slot Creation End Date:</label><br>
+        <input type="date" id="slot_creation_end_date" name="slot_creation_end_date" value="{{ exam.slot_creation_end_date }}" required>
+        <br><br>
+
+        <label for="slot_booking_start_date">Slot Booking Start Date:</label><br>
+        <input type="date" id="slot_booking_start_date" name="slot_booking_start_date" value="{{ exam.slot_booking_start_date }}" required>
+        <br><br>
+
+        <label for="slot_booking_end_date">Slot Booking End Date:</label><br>
+        <input type="date" id="slot_booking_end_date" name="slot_booking_end_date" value="{{ exam.slot_booking_end_date }}" required>
+        <br><br>
+
+        <label for="status">Status:</label><br>
+        <input type="text" id="status" name="status" value="{{ exam.status }}" required>
+        <br><br>
+
+        <button type="submit">Update Exam</button>
+        <button type="reset">Reset</button>
+    </form>
+</div>
+</body>
+</html>
