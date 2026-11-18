@@ -1,4 +1,4 @@
-from flask import Flask , render_template ,redirect ,request ,session
+from flask import Flask , render_template ,redirect ,request ,session,flash
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 
@@ -67,6 +67,23 @@ class examinationSlot(db.Model):
     remarks = db.Column(db.String(200), nullable=True)
     maximum_students_capacity = db.Column(db.Integer, nullable=False)  # Default maximum students per slot
     available_seats = db.Column(db.Integer, nullable=False)  # Available seats for the slot
+
+class ExamBooking(db.Model):
+    __tablename__ = "EXAM_BOOKINGS"
+
+    booking_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+
+    slot_id = db.Column(
+        db.Integer,
+        db.ForeignKey("EXAMination_SLOTS.slot_id"),
+        nullable=False
+    )
+
+    id = db.Column(db.Integer, nullable=False)
+
+    booking_date = db.Column(db.DateTime, default=datetime.now)
+
+    status = db.Column(db.String(20), default="Booked")
 
 class examinationRubricCriteria(db.Model):
     __tablename__ = "EXAMINATION_RUBRIC_CRITERIA"
@@ -158,6 +175,29 @@ def login():
 def logout():
     session.clear()
     return redirect("/login/")
+
+
+
+# @app.route("/blacklistedExaminer/")
+# def blacklistedExaminer():
+#     blacklistedStaffs = User.query.filter_by(role = "examiner",is_blacklisted =True)
+#     return render_template("viewAllUsers.html",all_users = blacklistedStaffs )
+
+# @app.route("/blacklistedUser/")
+# def blacklistedUsers():
+#     blacklistedUsers = User.query.filter_by(role = "user",is_blacklisted =True)
+#     return render_template("viewAllUsers.html",
+#     all_users = blacklistedUsers )
+
+# @app.route("/blacklistedStaff/<int:user_id>")
+# def blacklistedStaff1(user_id):
+#     select_user = User.query.filter_by(user_id = user_id ).first()
+#     if (select_user.is_blacklisted == False ):
+#         select_user.is_blacklisted = True 
+#         db.session.commit()
+#     return redirect("/viewAllUsers")
+
+
 
 @app.route("/adminDashboard/")
 def adminDashboard():
@@ -503,6 +543,25 @@ def delete_exam(id):
         db.session.delete(exam_to_delete)
         db.session.commit()
     return redirect("/viewExams")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 @app.errorhandler(403)
 def forbidden(error):

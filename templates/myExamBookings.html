@@ -1,0 +1,29 @@
+<h2>My Examination Bookings</h2>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Booking ID</th>
+        <th>Slot ID</th>
+        <th>Exam ID</th>
+        <th>Booking Status</th>
+    </tr>
+
+    {% for booking in bookings %}
+
+    <tr>
+        <td>{{ booking.booking_id }}</td>
+        <td>{{ booking.slot_id }}</td>
+        <td>{{ booking.slot.exam_id }}</td>
+        <td>{{ booking.booking_status }}</td>
+    </tr>
+
+    {% else %}
+
+    <tr>
+        <td colspan="4">No bookings found.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>

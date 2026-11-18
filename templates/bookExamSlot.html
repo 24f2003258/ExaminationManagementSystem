@@ -1,0 +1,48 @@
+<h2>Available Examination Slots</h2>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Slot ID</th>
+        <th>Exam ID</th>
+        <th>Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Location</th>
+        <th>Available Seats</th>
+        <th>Action</th>
+    </tr>
+
+    {% for slot in exam_slots %}
+
+    <tr>
+        <td>{{ slot.slot_id }}</td>
+        <td>{{ slot.exam_id }}</td>
+        <td>{{ slot.date }}</td>
+        <td>{{ slot.start_time }}</td>
+        <td>{{ slot.end_time }}</td>
+        <td>{{ slot.location }}</td>
+        <td>{{ slot.available_seats }}</td>
+
+        <td>
+            <form method="POST" action="/bookExamSlot">
+
+                <input type="hidden"
+                       name="slot_id"
+                       value="{{ slot.slot_id }}">
+
+                <button type="submit">Book Slot</button>
+
+            </form>
+        </td>
+    </tr>
+
+    {% else %}
+
+    <tr>
+        <td colspan="8">No available slots.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
