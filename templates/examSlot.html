@@ -24,7 +24,7 @@
         <option value="">Select Examination</option>
         {% for exam in exams %}
         <option value="{{ exam.exam_id }}">
-            {{ exam.exam_id }} - {{ exam.name }}
+            {{ exam.exam_id }} - {{ exam.examination_name }}
         </option>
         {% endfor %}
     </select>
@@ -34,8 +34,8 @@
     <select id="examiner_id" name="examiner_id" required>
         <option value="">Select Examiner</option>
         {% for examiner in examiners %}
-        <option value="{{ examiner.examiner_id }}">
-            {{ examiner.examiner_id }} - {{ examiner.name }}
+        <option value="{{ examiner.id }}">
+            {{ examiner.id }} - {{ examiner.name }}
         </option>
         {% endfor %}
     </select>
@@ -76,6 +76,10 @@
     <textarea id="remarks" name="remarks"
               rows="3" cols="40"
               placeholder="Enter additional remarks"></textarea>
+    <br><br>
+    <label for="location">Location:</label><br>
+    <input type="text" id="location" name="location"
+           placeholder="Enter location details">
     <br><br>
 
     <button type="submit">Create Slot</button>

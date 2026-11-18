@@ -29,7 +29,8 @@ class User(db.Model):
 
 class course(db.Model):
     __tablename__ = "COURSES"
-    course_id = db.Column(db.Integer, nullable=False, primary_key=True)
+    course_id = db.Column(db.Integer, autoincrement=True, nullable=False, primary_key=True)
+    course_code = db.Column(db.String(20), nullable=False, unique=True)
     course_name = db.Column(db.String(100), nullable=False)
     course_description = db.Column(db.String(200), nullable=True)
     credits = db.Column(db.Integer, nullable=False)
@@ -64,7 +65,8 @@ class examinationSlot(db.Model):
     end_time = db.Column(db.Time, nullable=False)
     location = db.Column(db.String(100), nullable=True)
     remarks = db.Column(db.String(200), nullable=True)
-
+    maximum_students_capacity = db.Column(db.Integer, nullable=False)  # Default maximum students per slot
+    available_seats = db.Column(db.Integer, nullable=False)  # Available seats for the slot
 
 class examinationRubricCriteria(db.Model):
     __tablename__ = "EXAMINATION_RUBRIC_CRITERIA"
@@ -72,9 +74,11 @@ class examinationRubricCriteria(db.Model):
     examination_id = db.Column(db.Integer, db.ForeignKey("EXAM_SCHEDULES.exam_id"), nullable=False)
     criteria_name = db.Column(db.String(100), nullable=False)
     maximum_marks = db.Column(db.Integer, nullable=False)
+    passing_marks = db.Column(db.Integer, nullable=False)
     weightage = db.Column(db.Float, nullable=False)  # Weightage in percentage
-    description = db.Column(db.String(200), nullable=False)
-    status = db.Column(db.String(20), nullable=False)  # Active / Inactive
+    description_formula = db.Column(db.String(200), nullable=False)
+   
+
 
 
 
@@ -165,7 +169,7 @@ def adminDashboard():
 def examinerDashboard():
     if (session.get("role") != "examiner" ):
         return "Cann't Access UnAuthorized !"
-    return render_template("examinerDashboard.html",username=session.get("name"))  
+    return render_template("examinerDashboard.html",username=session.get("name"),)  
 
 @app.route("/studentDashboard/")
 def studentDashboard():
@@ -238,18 +242,6 @@ def addExam():
             
 
 
-# @app.route("/openTreks")
-# def openTreks():
-#     openTreks = Trek.query.filter_by(status ="open").all()
-#     return render_template("14_View_Treks.html",Treks = openTreks)
-    
-# @app.route("/closeTreks")
-# def closeTreks():
-#     closeTreks = Trek.query.filter_by(status ="close").all()
-#     return render_template("14_View_Treks.html",Treks = closeTreks)
-
-
-
 @app.route("/examResult")
 def examResult():
     return render_template("examResult.html")
@@ -258,12 +250,52 @@ def examResult():
 def examinerProfile():
     return render_template("examinerProfile.html")
 
-@app.route("/examinationRubricCriteria")
-def examinationRubricCriteria():
 
-    return render_template("examinationRubricCriteria.html")
+@app.route("/addRubricCriteria", methods=["GET", "POST"])
+def addRubricCriteria():
 
-@app.route("/examSlot")
+    exams = examSchedule.query.all()
+
+    if request.method == "POST":
+
+        examination_id = request.form.get("examination_id")
+        criteria_name = request.form.get("criteria_name")
+        maximum_marks = request.form.get("maximum_marks")
+        passing_marks = request.form.get("passing_marks")
+        weightage = request.form.get("weightage")
+        description_formula = request.form.get("description_formula")
+
+        new_criteria = examinationRubricCriteria(
+            examination_id=int(examination_id),
+            criteria_name=criteria_name,
+            maximum_marks=int(maximum_marks),
+            passing_marks=int(passing_marks),
+            weightage=float(weightage),
+            description_formula= str(description_formula)
+        )
+
+        db.session.add(new_criteria)
+        db.session.commit()
+
+        return redirect("/viewRubricCriteria")
+
+    return render_template(
+        "addRubricCriteria.html",
+        exams=exams
+    )
+
+
+@app.route("/viewRubricCriteria")
+def viewRubricCriteria():
+
+    criteria = examinationRubricCriteria.query.all()
+
+    return render_template(
+        "viewExamRubric.html",
+        criteria=criteria
+    )
+
+@app.route("/examSlot", methods=["GET", "POST"])
 def examSlot():
     if request.method == "GET":
         exams = examSchedule.query.all()
@@ -277,17 +309,21 @@ def examSlot():
         end_time = datetime.strptime(request.form.get("end_time"), "%H:%M").time()
         location = request.form.get("location")
         remarks = request.form.get("remarks")
+        maximum_students_capacity =request.form.get("max_capacity")
+        available_seats = request.form.get("available_seats")
 
-        new_slot = examinationSlot(
+        new_exam_slot = examinationSlot(
             examination_id=examination_id,
             examiner_id=examiner_id,
             date=date,
             start_time=start_time,
             end_time=end_time,
             location=location,
-            remarks=remarks
+            remarks=remarks,
+            maximum_students_capacity = maximum_students_capacity,
+            available_seats = available_seats
         )
-        db.session.add(new_slot)
+        db.session.add(new_exam_slot)
         db.session.commit()
         return redirect("/viewExamSlot")
 
@@ -295,14 +331,14 @@ def examSlot():
 def course_registration():
 
     if request.method == "POST":
-        course_id = request.form.get("course_id")
+        course_code = request.form.get("course_code")
         course_name = request.form.get("course_name")
         course_description = request.form.get("description")
         credits = request.form.get("credits")
         status = request.form.get("status")
 
         new_course = course(
-            course_id=course_id,
+            course_code=course_code,
             course_name=course_name,
             course_description=course_description,
             credits=credits,
@@ -346,10 +382,30 @@ def viewStudentsByAdmin():
     return render_template("viewStudents.html", students=students)
 
 
+# @app.route("/examinerProfile/<int : id>", method ="GET" )
+# def viewExaminerProfile():
+#     examiner = User.query.get("id")
+#     if examiner is None or examiner.role != "examiner":
+#         return "Examiner not found", 404
+#     return render_template("examinerProfile.html", examiner=examiner)
+
+
+
 @app.route("/editCourses/<int:course_id>", methods=["GET", "POST"])
 def edit_courses(course_id):
-    courses  = course.query.all()
-    course_to_edit = course.query.get(course_id)
+
+    courseEdit = course.query.get("course_id")
+    if request.method == "POST":
+        courseEdit.course_code = request.form.get("course_code")
+        courseEdit.course_name = request.form.get("course_name")
+        courseEdit.course_description = request.form.get("description")
+        courseEdit.credits = request.form.get("credits")
+        courseEdit.status = request.form.get("status")
+        db.session.add(courseEdit)
+        db.session.commit()
+        return redirect("/viewCourses")
+    return render_template("editCourses.html",course = course)
+
 
 
 
@@ -404,6 +460,9 @@ if __name__ == "__main__":
     with app.app_context():
         db.create_all()
     app.run(debug=True)
+
+
+
 
 
 

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIEW EXAM RUBRIC</title>
+    <link rel="stylesheet" href="/static/style1.css">
+</head>
+<body>
+
+    <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+    </div>
+
+
+    <div class ="outer_box">
+    <h1 style="text-align: center;color :blueviolet">VIEW RUBRIC CRITERIA/h1>
+    <p>This is a simple view for EXAM RUBRIC CRITERIA.</p>
+    <table border="1">
+        <thead>
+            <tr>
+                <th> RUBRIC ID </th>
+                <th>EXAMINATION ID</th>
+                <th>CRITERION NAME</th>
+                <th>MAXIMUM MARKS</th>
+                <th>PASSING MARKS</th>
+                <th>WEIGHTAGE (%)</th>
+                <th>DESCRIPTION FORMULA</th>
+                <th>EDIT</th>
+                <TH>DELETE</TH>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in criteria %}
+            <tr>
+                <td>{{ c.rubric_id }}</td>
+                <td>{{ c.examination_id }}</td>
+                <td>{{ c.criteria_name}}</td>
+                <td>{{ c.maximum_marks }}</td>
+                <td>{{c.passing_marks }}</td>
+                <td>{{ c.weightage }}</td>
+                <td>{{ c.description_formula }}</td>
+                
+                <td><a href="/editExamSlot/">Edit</a></td>
+                <td><a href="/deleteExamSlot">Delete</a>
+            </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+    </div>
+    <div id="footer">
+        <p>© 2026 Online Examination Management System</p>
+        <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+    </div>
+</body>
+</html>

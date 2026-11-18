@@ -13,7 +13,7 @@
 </div>
 
 <div class ="content" >
-<h2>Table of Students</h2>
+<h2 style="text-align: left;">Table of Students</h2>
 <table BORDER = "1">
     <thead>
         <tr>
@@ -24,6 +24,8 @@
             <th>Department</th>
             <th>Status</th>
             <th>Is Blacklisted</th>
+            <th>EDIT STUDENT</th>
+            <th>DELETE STUDENT</th>
         </tr>
     </thead>
     <tbody>
@@ -36,6 +38,8 @@
             <td>{{ student.department }}</td>
             <td>{{ student.status }}</td>
             <td>{{ student.is_blacklisted }}</td>
+            <td><a href="/editStudent/{{ student.id }}">Edit</a></td>
+            <td><a href="/deleteStudent/{{ student.id }}">Delete</a></td>
         </tr>
         {% endfor %}
     </tbody>

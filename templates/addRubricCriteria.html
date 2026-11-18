@@ -20,10 +20,7 @@
 
 <form method="POST" action="">
 
-    <label for="rubric_id">Rubric ID:</label><br>
-    <input type="text" id="rubric_id"
-              name="rubric_id" value="Auto-generated" readonly>
-    <br><br>
+   
 
     <label for="examination_id">Examination ID:</label><br>
     <select id="examination_id" name="examination_id" required>
@@ -33,19 +30,23 @@
             {% if edit_rubric and edit_rubric.examination_id == exam.exam_id %}
                 selected
             {% endif %}>
-            {{ exam.exam_id }} - {{ exam.name }}
+            {{ exam.exam_id }} - {{ exam.examination_name }}
         </option>
         {% endfor %}
     </select>
     <br><br>
 
-    <label for="criterion_name">Criterion Name:</label><br>
-    <input type="text" id="criterion_name" name="criterion_name" maxlength="100">
+    <label for="criteria_name">Criteria Name:</label><br>
+    <input type="text" id="criteria_name" name="criteria_name" maxlength="100">
            
     <br><br>
 
-    <label for="max_marks">Maximum Marks:</label><br>
-    <input type="number" id="max_marks" name="max_marks" required>
+    <label for="maximum_marks">Maximum Marks:</label><br>
+    <input type="number" id="maximum_marks" name="maximum_marks" required>
+    <br><br>
+
+    <label for ="passing_marks">Passing Marks:</label><br>
+    <input type="number" id="passing_marks" name="passing_marks" required>
     <br><br>
 
     <label for="weightage">Weightage (%):</label><br>
@@ -53,17 +54,9 @@
            
     <br><br>
 
-    <label for="description">Description:</label><br>
-            <textarea id="description" name="description" rows="4" cols="40" placeholder="Enter criterion description">
+    <label for="description_formula">Description Of Formula  :<label><br>
+            <textarea id="description_formula" name="description_formula" rows="4" cols="40" placeholder="Enter criterion description">
             </textarea>
-    <br><br>
-
-   
-    <label for="status">Status:</label><br>
-    <select id="status" name="status">
-        <option value="Active">Active</option>
-        <option value="Inactive">Inactive</option>
-    </select>
     <br><br>
 
     <button type="submit">Submit</button>
@@ -78,12 +71,3 @@
         </div>
 </body>
 </html>
-
-
-
-Rubric ID
-Examination ID
-Criterion Name
-Maximum Marks
-Weightage
-Description

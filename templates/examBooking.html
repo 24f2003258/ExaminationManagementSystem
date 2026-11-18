@@ -1,13 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Booking</title>
+    <link rel="stylesheet" href="/static/style1.css">
+</head>
+<body>
+    
+<div class ="logo" style ="text-align: left;">
+    <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+</div>
 
-{% extends "base.html" %}
-
-{% block title %}Slot Booking{% endblock %}
-
-{% block content %}
-
-<h2>Student Slot Booking</h2>
-
-<form methods=["GET", "POST"] action="">
+<div class="outer_box">
+    <h2 style="text-align: center;">Exam Slot Booking</h2>
+<form method ="POST" action="">
 
     <label for="booking_id">Booking ID:</label><br>
     <input type="text" id="booking_id"
@@ -92,4 +99,6 @@
 
 </table>
 
-{% endblock %}
+
+</body>
+</html>

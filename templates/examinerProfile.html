@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Examiner Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .profile-card {
+            width: 400px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #263b68;
+        }
+
+        
+
+        .profile-info {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .profile-info label {
+            color: #777;
+            font-weight: bold;
+        }
+
+        .profile-info p {
+            margin: 5px 0 0;
+            color: #263b68;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background: #263b68;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class = "logo" style ="text-align: left;">
+            <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
+        </div>
+<div class="profile-card">
+
+    <div class="profile-icon">👤</div>
+
+    <h2>Examiner Profile</h2>
+
+    <div class="profile-info">
+        <label>Examiner ID</label>
+        <p>{{ examiner.examiner_id }}</p>
+    </div>
+
+    <div class="profile-info">
+        <label>Name</label>
+        <p>{{ examiner.name }}</p>
+    </div>
+
+    <div class="profile-info">
+        <label>Email</label>
+        <p>{{ examiner.email }}</p>
+    </div>
+
+    <div class="profile-info">
+        <label>Phone Number</label>
+        <p>{{ examiner.phone }}</p>
+    </div>
+
+    <div class="profile-info">
+        <label>Department</label>
+        <p>{{ examiner.department }}</p>
+    </div>
+
+</div>
+
+
+    <div id="footer">
+        <p>© 2026 Online Examination Management System</p>
+        <p>IIT Madras BS Degree Project © TERM : SEPT 2026</p>
+    </div>
+
+
+</body>
+</html>

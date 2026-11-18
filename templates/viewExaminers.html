@@ -12,8 +12,8 @@
             <img src="/static/ExamProLogo.png" alt="Examination  Management System Logo" style="width:100px;">
 </div>
     
-<div class ="content" width = "100%">
-<h2>Table of Examiners</h2>
+<div class ="content" >
+<h2 style="text-align: left;">Table of Examiners</h2>
 <table border="3">
     <thead>
         <tr>
@@ -24,6 +24,8 @@
             <th>Department</th>
             <th>Status</th>
             <th>Is Blacklisted</th>
+            <th>EDIT EXAMINER</th>
+            <th>DELETE EXAMINER</th>
         </tr>
     </thead>
     <tbody>
@@ -36,6 +38,10 @@
             <td>{{ examiner.department }}</td>
             <td>{{ examiner.status }}</td>
             <td>{{ examiner.is_blacklisted }}</td>
+            <td><a href="/editExaminer/{{ examiner.id }}">Edit</a></td>
+            <td><a href="/deleteExaminer/{{ examiner.id }}">Delete</a></td>
+
+
         </tr>
         {% endfor %}
     </tbody>
