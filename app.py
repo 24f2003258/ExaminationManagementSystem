@@ -68,22 +68,22 @@ class examinationSlot(db.Model):
     maximum_students_capacity = db.Column(db.Integer, nullable=False)  # Default maximum students per slot
     available_seats = db.Column(db.Integer, nullable=False)  # Available seats for the slot
 
-class ExamBooking(db.Model):
-    __tablename__ = "EXAM_BOOKINGS"
+# class ExamBooking(db.Model):
+#     __tablename__ = "EXAM_BOOKINGS"
 
-    booking_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+#     booking_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
 
-    slot_id = db.Column(
-        db.Integer,
-        db.ForeignKey("EXAMination_SLOTS.slot_id"),
-        nullable=False
-    )
+#     slot_id = db.Column(
+#         db.Integer,
+#         db.ForeignKey("EXAMination_SLOTS.slot_id"),
+#         nullable=False
+#     )
 
-    id = db.Column(db.Integer, nullable=False)
+#     id = db.Column(db.Integer, nullable=False)
 
-    booking_date = db.Column(db.DateTime, default=datetime.now)
+#     booking_date = db.Column(db.DateTime, default=datetime.now)
 
-    status = db.Column(db.String(20), default="Booked")
+#     status = db.Column(db.String(20), default="Booked")
 
 class examinationRubricCriteria(db.Model):
     __tablename__ = "EXAMINATION_RUBRIC_CRITERIA"
